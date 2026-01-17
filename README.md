@@ -1,0 +1,2 @@
+# Dify_and_DS
+AI辅助，使用Dify工作流和与网页DeepSeek的交互实现自动化创建Manim动画视频
