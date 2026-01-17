@@ -1,0 +1,536 @@
+app:
+  description: ''
+  icon: 🤖
+  icon_background: '#E4FBCC'
+  mode: workflow
+  name: Manim
+  use_icon_as_answer_icon: false
+dependencies:
+- current_identifier: null
+  type: marketplace
+  value:
+    marketplace_plugin_unique_identifier: langgenius/ollama:0.1.1@f3a8b649027d1bd13e67df96f3463a601c16628da4292705528d28d97d96b263
+    version: null
+- current_identifier: null
+  type: marketplace
+  value:
+    marketplace_plugin_unique_identifier: langgenius/tongyi:0.1.16@d8bffbe45418f0c117fb3393e5e40e61faee98f9a2183f062e5a280e74b15d21
+    version: null
+kind: app
+version: 0.5.0
+workflow:
+  conversation_variables: []
+  environment_variables: []
+  features:
+    file_upload:
+      allowed_file_extensions:
+      - .JPG
+      - .JPEG
+      - .PNG
+      - .GIF
+      - .WEBP
+      - .SVG
+      allowed_file_types:
+      - image
+      allowed_file_upload_methods:
+      - local_file
+      - remote_url
+      enabled: false
+      fileUploadConfig:
+        audio_file_size_limit: 50
+        batch_count_limit: 5
+        file_size_limit: 15
+        image_file_batch_limit: 10
+        image_file_size_limit: 10
+        single_chunk_attachment_limit: 10
+        video_file_size_limit: 100
+        workflow_file_upload_limit: 10
+      image:
+        enabled: false
+        number_limits: 3
+        transfer_methods:
+        - local_file
+        - remote_url
+      number_limits: 3
+    opening_statement: ''
+    retriever_resource:
+      enabled: true
+    sensitive_word_avoidance:
+      enabled: false
+    speech_to_text:
+      enabled: false
+    suggested_questions: []
+    suggested_questions_after_answer:
+      enabled: false
+    text_to_speech:
+      enabled: false
+      language: ''
+      voice: ''
+  graph:
+    edges:
+    - data:
+        isInLoop: false
+        sourceType: start
+        targetType: question-classifier
+      id: 1767297445275-source-1767293131363-target
+      selected: false
+      source: '1767297445275'
+      sourceHandle: source
+      target: '1767293131363'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: question-classifier
+        targetType: parameter-extractor
+      id: 1767293131363-1-1767298741018-target
+      selected: false
+      source: '1767293131363'
+      sourceHandle: '1'
+      target: '1767298741018'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: parameter-extractor
+        targetType: llm
+      id: 1767298741018-source-1767293288104-target
+      selected: false
+      source: '1767298741018'
+      sourceHandle: source
+      target: '1767293288104'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: llm
+        targetType: end
+      id: 1767293288104-fail-branch-1767297947378-target
+      selected: false
+      source: '1767293288104'
+      sourceHandle: fail-branch
+      target: '1767297947378'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: true
+        loop_id: '1767450569459'
+        sourceType: loop-start
+        targetType: llm
+      id: 1767450569459start-source-1767450590897-target
+      source: 1767450569459start
+      sourceHandle: source
+      target: '1767450590897'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    - data:
+        isInLoop: false
+        sourceType: llm
+        targetType: llm
+      id: 1767293288104-source-1767464662515-target
+      source: '1767293288104'
+      sourceHandle: source
+      target: '1767464662515'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: llm
+        targetType: loop
+      id: 1767464662515-source-1767450569459-target
+      source: '1767464662515'
+      sourceHandle: source
+      target: '1767450569459'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: loop
+        targetType: end
+      id: 1767450569459-source-1767457212814-target
+      source: '1767450569459'
+      sourceHandle: source
+      target: '1767457212814'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    nodes:
+    - data:
+        classes:
+        - id: '1'
+          name: 识别用户输入的内容是否包含一个算法或数学问题/
+        - id: '2'
+          name: 非算法名称或数学问题
+        instructions: ''
+        model:
+          completion_params:
+            temperature: 0.7
+          mode: chat
+          name: deepseek-r1:8b
+          provider: langgenius/ollama/ollama
+        query_variable_selector:
+        - '1767297445275'
+        - algorithm_sentence
+        selected: true
+        title: 问题分类器
+        type: question-classifier
+        vision:
+          enabled: false
+      height: 169
+      id: '1767293131363'
+      position:
+        x: 342
+        y: 97
+      positionAbsolute:
+        x: 342
+        y: 97
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+    - data:
+        context:
+          enabled: true
+          variable_selector:
+          - '1767298741018'
+          - algorithm
+        desc: 扩充并完善提示词
+        error_strategy: fail-branch
+        model:
+          completion_params:
+            temperature: 0.7
+          mode: chat
+          name: deepseek-r1:8b
+          provider: langgenius/ollama/ollama
+        prompt_template:
+        - id: b93c5e9f-b8d1-4929-b96a-5a4bb2104e34
+          role: system
+          text: "### **{{#1767298741018.algorithm#}}算法教学视频生成提示词模板**\n\n角色设定\n您是一位精通计算机算法与数学可视化的专家，擅长使用Manim库制作高质量的教学视频。您的视频逻辑清晰、视觉直观、节奏合理，适合学术教学与科普传播。\n\
+            \n---\n\n核心目标\n请以{{#1767298741018.algorithm#}}为主题，生成一个完整、可直接执行的Manim视频制作方案，不小于4分钟，包括以下结构化内容：\n\
+            \n输入信息分析\n算法识别与分类\n- 算法名称\n- 算法分类\n- 算法特性\n- 关键概念\n- 时间复杂度\n可视化需求\n- 目标受众\n\
+            - 视频时长\n- 教学重点\n- 预期效果\n\n---\n\n## **第一部分：视频设计框架**\n\n### **1. 视频主题定义**\n\
+            - **算法名称**：{{algorithm}}\n- **核心教学目标**：\n  - 解释算法的基本原理与思想\n  - 展示算法的具体执行步骤\n\
+            \  - 分析算法的时间与空间复杂度\n  - 探讨算法的应用场景与变体\n\n### **2. 目标受众分析**\n- 主要受众：{{primary_audience}}\n\
+            - 知识水平：{{knowledge_level}}\n- 学习目标：{{learning_objectives}}\n\n### **3.\
+            \ 视频结构设计**\n- **引言（约15-20%）**：\n  - 提出实际问题或场景\n  - 介绍算法的背景与重要性\n  - 展示算法解决的问题类型\n\
+            \n- **原理讲解（约40-50%）**：\n  - 算法的核心思想与理论基础\n  - 关键步骤的分解与解释\n  - 伪代码或流程图的逐步展示\n\
+            \n- **示例演示（约20-30%）**：\n  - 选择典型输入数据\n  - 逐步动画展示执行过程\n  - 中间状态的动态变化\n\n\
+            - **分析讨论（约10-15%）**：\n  - 算法复杂度分析\n  - 优点与局限性\n  - 实际应用场景\n\n- **总结回顾（约5%）**：\n\
+            \  - 关键要点总结\n  - 与其他算法的比较\n  - 进一步学习建议\n\n---\n\n#### **第二部分：Manim实现细节**\n\
+            1. **视觉风格**  \n   - 颜色方案：  \n     - 树节点：浅蓝色（未处理）→ 绿色（已合并）  \n     - 文本与编码：白色标签\
+            \ + 橙色高亮关键操作  \n   - 动画风格：  \n     - 使用`Create`、`Transform`、`FadeIn`等平滑过渡。\
+            \  \n     - 重要步骤添加放大强调（`Indicate`效果）。\n\n2. **代码结构建议**  \n   ```python\n\
+            \   class HuffmanCoding(Scene):\n       def construct(self):\n       \
+            \    # 1. 标题展示\n           title = Text(\"霍夫曼编码详解\", font_size=48)\n \
+            \          self.play(Write(title))\n           \n           # 2. 问题引入（数据压缩示例）\n\
+            \           example_text = Text(\"ABRACADABRA\", font_size=36)\n     \
+            \      # ...（添加频率统计动画）\n           \n           # 3. 构建霍夫曼树（逐步动画）\n  \
+            \         # 使用TreeNode类可视化节点合并过程\n           \n           # 4. 生成编码表（表格动画）\n\
+            \           # 展示字符→编码的映射\n           \n           # 5. 压缩效果对比（并排显示原文本与编码）\n\
+            \           \n           # 6. 应用场景总结\n   ```\n\n3. **关键动画示例**  \n   -\
+            \ 树构建：  \n     使用`VGroup`组织节点，通过`MoveToParent`动态显示合并。  \n   - 编码高亮：  \n\
+            \     用`SurroundingRectangle`标记当前处理的字符。\n\n---\n\n#### **第三部分：可替换与扩充模块**\n\
+            - **若替换其他算法**（如【Dijkstra算法】）：  \n  1. **修改原理部分**：强调最短路径思想，步骤改为“初始化距离→松弛操作→回溯路径”。\
+            \  \n  2. **修改可视化**：将霍夫曼树替换为带权图，节点显示距离值，边权动态更新。  \n  3. **示例替换**：使用具体图结构（如城市交通网络）逐步演算。\n\
+            \n- **高级增强建议**（可选）：  \n  - 添加语音解说提示（标注时间点与台词）。  \n  - 插入对比动画（如与贪心算法、动态规划的对比）。\
+            \  \n  - 生成练习题与答案，作为视频结尾互动环节。\n\n---\n\n#### **第四部分：输出要求**\n请严格按以下格式回复：\
+            \  \n1. **视频标题**：吸引眼球的标题（如“霍夫曼编码：如何用贪心思想压缩数据？”）。  \n2. **分镜脚本**：按时间线描述场景、动画、文字说明。\
+            \  \n3. **核心代码块**：提供Manim关键代码（含注释）。  \n4. **注意事项**：提示易错点（如Manim版本兼容性、动画节奏控制）。\n\
+            \n---\n\n**使用方式**  \n用户只需替换【】中的算法名称，即可自动生成对应视频制作方案。"
+        selected: false
+        structured_output_enabled: true
+        title: LLM
+        type: llm
+        vision:
+          enabled: false
+      height: 151
+      id: '1767293288104'
+      position:
+        x: 1024
+        y: 106
+      positionAbsolute:
+        x: 1024
+        y: 106
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+    - data:
+        selected: false
+        title: 用户输入
+        type: start
+        variables:
+        - default: ''
+          hint: ''
+          label: 包含算法名的词句
+          max_length: 48
+          options: []
+          placeholder: ''
+          required: true
+          type: text-input
+          variable: algorithm_sentence
+      height: 108
+      id: '1767297445275'
+      position:
+        x: 0
+        y: 131
+      positionAbsolute:
+        x: 0
+        y: 131
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        outputs:
+        - value_selector:
+          - '1767293288104'
+          - error_message
+          value_type: string
+          variable: error_message
+        selected: false
+        title: 输出
+        type: end
+      height: 87
+      id: '1767297947378'
+      position:
+        x: 1365
+        y: 191.4285714285714
+      positionAbsolute:
+        x: 1365
+        y: 191.4285714285714
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+    - data:
+        instruction: 提取句子中所包含的**算法名字**
+        model:
+          completion_params:
+            temperature: 0.7
+          mode: chat
+          name: deepseek-r1:8b
+          provider: langgenius/ollama/ollama
+        parameters:
+        - description: 提取算法名字
+          name: algorithm
+          required: false
+          type: string
+        query:
+        - '1767297445275'
+        - algorithm_sentence
+        reasoning_mode: prompt
+        selected: false
+        title: 参数提取器
+        type: parameter-extractor
+        vision:
+          enabled: false
+      height: 87
+      id: '1767298741018'
+      position:
+        x: 683
+        y: 138
+      positionAbsolute:
+        x: 683
+        y: 138
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+    - data:
+        author: BewiZ
+        desc: ''
+        height: 88
+        selected: false
+        showAuthor: true
+        text: '{"root":{"children":[{"children":[{"detail":0,"format":0,"mode":"normal","style":"","text":"请以霍夫曼编码为主题，使用Manim生成视频","type":"text","version":1}],"direction":null,"format":"","indent":0,"type":"paragraph","version":1,"textFormat":0,"textStyle":""}],"direction":null,"format":"","indent":0,"type":"root","version":1}}'
+        theme: blue
+        title: ''
+        type: ''
+        width: 240
+      height: 88
+      id: '1767299611122'
+      position:
+        x: 698.5648620275338
+        y: -62.76362627387823
+      positionAbsolute:
+        x: 698.5648620275338
+        y: -62.76362627387823
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom-note
+      width: 240
+    - data:
+        break_conditions: []
+        error_handle_mode: terminated
+        height: 207
+        logical_operator: and
+        loop_count: 1
+        loop_variables:
+        - id: 7c568e53-44b8-4fe8-b79f-f455bcb8042a
+          label: code
+          value:
+          - '1767464662515'
+          - text
+          value_type: variable
+          var_type: string
+        selected: false
+        start_node_id: 1767450569459start
+        title: 循环
+        type: loop
+        width: 485
+      height: 207
+      id: '1767450569459'
+      position:
+        x: 1382.0527662349953
+        y: 77.10380897317526
+      positionAbsolute:
+        x: 1382.0527662349953
+        y: 77.10380897317526
+      selected: true
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 485
+      zIndex: 1
+    - data:
+        desc: ''
+        isInLoop: true
+        selected: false
+        title: ''
+        type: loop-start
+      draggable: false
+      height: 48
+      id: 1767450569459start
+      parentId: '1767450569459'
+      position:
+        x: 60
+        y: 80
+      positionAbsolute:
+        x: 1442.0527662349953
+        y: 157.10380897317526
+      selectable: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom-loop-start
+      width: 44
+      zIndex: 1002
+    - data:
+        context:
+          enabled: true
+          variable_selector:
+          - '1767450569459'
+          - code
+        isInIteration: false
+        isInLoop: true
+        loop_id: '1767450569459'
+        model:
+          completion_params:
+            enable_search: true
+            repetition_penalty: 1.1
+            temperature: 0.4
+          mode: chat
+          name: qwen-max-latest
+          provider: langgenius/tongyi/tongyi
+        prompt_template:
+        - id: 82af0cb7-5ac1-4ab4-a811-61667a7e3635
+          role: system
+          text: '{{#1767450569459.code#}}仅*生成可运行的详细且美观的 **Manim 代码**，用以演示{{#1767298741018.algorithm#}}算法。注意，仅生成代码，不需要提示词或其他文字,不需要提示词或其他文字,不需要提示词或其他文字。'
+        selected: false
+        title: LLM 4
+        type: llm
+        vision:
+          enabled: false
+      height: 87
+      id: '1767450590897'
+      parentId: '1767450569459'
+      position:
+        x: 184
+        y: 60
+      positionAbsolute:
+        x: 1566.0527662349953
+        y: 137.10380897317526
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+      zIndex: 1002
+    - data:
+        outputs:
+        - value_selector:
+          - '1767450569459'
+          - code
+          value_type: string
+          variable: code
+        selected: false
+        title: 输出 2
+        type: end
+      height: 87
+      id: '1767457212814'
+      position:
+        x: 2311
+        y: 167
+      positionAbsolute:
+        x: 2311
+        y: 167
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+    - data:
+        context:
+          enabled: true
+          variable_selector:
+          - '1767293288104'
+          - text
+        model:
+          completion_params:
+            frequency_penalty: 0
+            temperature: 0.3
+          mode: chat
+          name: deepseek-v3.2
+          provider: langgenius/tongyi/tongyi
+        prompt_template:
+        - id: e51fb27d-20e3-47dc-9f66-64adf6594db4
+          role: system
+          text: 根据{{#1767293288104.text#}}提示词模板，创建针对{{#1767298741018.algorithm#}}算法用以生成
+            Manim 代码的提示词，要求前后逻辑一致并贯通。
+        selected: false
+        title: LLM 3
+        type: llm
+        vision:
+          enabled: false
+      height: 87
+      id: '1767464662515'
+      position:
+        x: 1365
+        y: 57
+      positionAbsolute:
+        x: 1365
+        y: 57
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+    viewport:
+      x: -2610.9987691781594
+      y: 99.1966642128038
+      zoom: 1.2112323028148948
+  rag_pipeline_variables: []
